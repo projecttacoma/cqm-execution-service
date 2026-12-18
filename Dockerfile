@@ -1,4 +1,4 @@
-FROM node:22-slim
+FROM node:24-slim
 
 # Install app dependencies, including ssl_setup if it exists
 # A wildcard is used to ensure both package.json AND package-lock.json are copied
@@ -19,7 +19,7 @@ USER app
 
 WORKDIR /usr/src/app
 
-RUN yarn install --only=production
+RUN yarn install --production --frozen-lockfile
 
 
 EXPOSE 8081
